@@ -76,8 +76,9 @@ func (s StringType) insert(v Value, t Value) Value {
 	}
 
 	i := int(n) - 1
+	rs := []rune(string(s))
 
-	if i > len(s) {
+	if i > len(rs) {
 		return OutOfRangeError()
 	}
 
@@ -87,7 +88,7 @@ func (s StringType) insert(v Value, t Value) Value {
 		return err
 	}
 
-	return s[:i] + ss + s[i:]
+	return NewString(string(rs[:i]) + string(ss) + string(rs[i:]))
 }
 
 func (s StringType) merge(vs ...Value) Value {
@@ -115,14 +116,15 @@ func (s StringType) merge(vs ...Value) Value {
 func (s StringType) delete(v Value) Value {
 	n, err := checkIndex(v)
 	i := int(n) - 1
+	rs := []rune(string(s))
 
 	if err != nil {
 		return err
-	} else if i >= len(s) {
+	} else if i >= len(rs) {
 		return OutOfRangeError()
 	}
 
-	return s[:i] + s[i+1:]
+	return NewString(string(rs[:i]) + string(rs[i+1:]))
 }
 
 func (s StringType) toList() Value {

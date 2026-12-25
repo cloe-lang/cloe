@@ -75,6 +75,8 @@ func TestStringDelete(t *testing.T) {
 		{"a", 1, ""},
 		{"abc", 2, "ac"},
 		{"abc", 3, "ab"},
+		{"あい", 1, "い"},
+		{"あい", 2, "あ"},
 	} {
 		assert.Equal(t, c.expected, EvalPure(PApp(Delete, c.string, NewNumber(c.index))))
 	}
@@ -83,6 +85,11 @@ func TestStringDelete(t *testing.T) {
 func TestStringDeleteWithInvalidIndex(t *testing.T) {
 	for _, i := range []float64{-1, 100} {
 		_, ok := EvalPure(PApp(Delete, NewString("foo"), NewNumber(i))).(*ErrorType)
+		assert.True(t, ok)
+	}
+
+	for _, i := range []float64{3, 4} {
+		_, ok := EvalPure(PApp(Delete, NewString("あい"), NewNumber(i))).(*ErrorType)
 		assert.True(t, ok)
 	}
 }
@@ -138,6 +145,8 @@ func TestStringInsert(t *testing.T) {
 		{"ab", 1, "c", "cab"},
 		{"ab", 2, "c", "acb"},
 		{"ab", 3, "c", "abc"},
+		{"あい", 2, "x", "あxい"},
+		{"あい", 3, "x", "あいx"},
 	} {
 		assert.True(t, testEqual(c.expected, PApp(Insert, c.string, &c.index, c.elem)))
 	}
@@ -148,6 +157,9 @@ func TestStringInsertWithInvalidIndex(t *testing.T) {
 		_, ok := EvalPure(PApp(Insert, NewString("foo"), NewNumber(i), NewString("bar"))).(*ErrorType)
 		assert.True(t, ok)
 	}
+
+	_, ok := EvalPure(PApp(Insert, NewString("あ"), NewNumber(3), NewString("x"))).(*ErrorType)
+	assert.True(t, ok)
 }
 
 func TestStringInsertWithNonString(t *testing.T) {

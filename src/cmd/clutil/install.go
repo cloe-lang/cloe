@@ -1,5 +1,7 @@
 package main
 
+import "fmt"
+
 func install(u string) error {
 	i, err := newInstaller(u)
 
@@ -10,8 +12,12 @@ func install(u string) error {
 	err = i.InstallModule()
 
 	if err != nil {
-		return err
+		return fmt.Errorf("%s: %w", u, err)
 	}
 
-	return i.InstallCommands()
+	if err := i.InstallCommands(); err != nil {
+		return fmt.Errorf("%s: %w", u, err)
+	}
+
+	return nil
 }

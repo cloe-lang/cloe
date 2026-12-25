@@ -15,7 +15,7 @@ func TestModulesSet(t *testing.T) {
 	assert.Nil(t, newModulesCache().Set("/foo", nil))
 }
 
-func TestModulesSetInNonExsitentDirectory(t *testing.T) {
+func TestModulesSetInNonExistentDirectory(t *testing.T) {
 	inNonExistentDirectory(t, func() {
 		err := newModulesCache().Set("foo", nil)
 		assert.NotNil(t, err)

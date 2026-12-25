@@ -9,6 +9,62 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+func TestNewInstaller(t *testing.T) {
+	t.Setenv("CLOE_PATH", t.TempDir())
+	d, err := consts.GetModulesDirectory()
+	assert.Nil(t, err)
+
+	for _, c := range []struct{ url, path string }{
+		{"https://example.com/foo/bar", "example.com/foo/bar"},
+		{"https://example.com/foo/bar/", "example.com/foo/bar"},
+		{"https://example.com/foo/bar.git", "example.com/foo/bar.git"},
+		{"https://example.com:8080/foo", "example.com/foo"},
+		{"https://user@example.com/foo", "example.com/foo"},
+		{"ssh://git@example.com:22/foo", "example.com/foo"},
+		{"https://example.com", "example.com"},
+		{"https://example.com/foo/../bar", "example.com/bar"},
+		{"file:///foo/bar", "foo/bar"},
+		{"/foo/bar", "foo/bar"},
+	} {
+		i, err := newInstaller(c.url)
+		assert.Nil(t, err)
+		assert.Equal(t, filepath.Join(d, filepath.FromSlash(c.path)), i.moduleDirectory)
+	}
+}
+
+func TestNewInstallerWithOutsidePath(t *testing.T) {
+	t.Setenv("CLOE_PATH", t.TempDir())
+
+	for _, u := range []string{
+		"http://example.com/%2e%2e/foo",
+		"http://example.com/%2e%2e/%2e%2e/bin",
+		"http://example.com/%2e%2e/%2e%2e/%2e%2e/foo",
+		"http://example.com/foo/%2e%2e/%2e%2e/bar",
+		"http://example.com/../foo",
+		"http://../foo",
+		"../foo",
+	} {
+		_, err := newInstaller(u)
+		assert.ErrorContains(t, err, "is outside a modules directory")
+	}
+}
+
+func TestNewInstallerWithLink(t *testing.T) {
+	t.Setenv("CLOE_PATH", t.TempDir())
+	d, err := consts.GetModulesDirectory()
+	assert.Nil(t, err)
+
+	assert.Nil(t, os.MkdirAll(filepath.Join(d, "example.com", "foo"), 0700))
+	assert.Nil(t, os.Symlink(t.TempDir(), filepath.Join(d, "example.com", "foo", "external")))
+	assert.Nil(t, os.Symlink(".", filepath.Join(d, "example.com", "foo", "internal")))
+	assert.Nil(t, os.Symlink("foo", filepath.Join(d, "example.com", "bar")))
+
+	for _, p := range []string{"foo/external/new", "foo/internal/new", "foo/external", "bar"} {
+		_, err := newInstaller("https://example.com/" + p)
+		assert.ErrorContains(t, err, "is a symbolic link")
+	}
+}
+
 func TestInstallCommands(t *testing.T) {
 	i, d := createInstaller(t)
 	writeCommand(t, i.moduleDirectory, "root")

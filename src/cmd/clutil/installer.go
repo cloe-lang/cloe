@@ -2,6 +2,7 @@ package main
 
 import (
 	"errors"
+	"fmt"
 	"io/fs"
 	"net/url"
 	"os"
@@ -29,11 +30,33 @@ func newInstaller(s string) (installer, error) {
 		return installer{}, err
 	}
 
-	return installer{
-		u,
-		d,
-		filepath.Join(d, u.Hostname(), filepath.FromSlash(u.Path)),
-	}, nil
+	p, err := resolveModulePath(d, u)
+
+	if err != nil {
+		return installer{}, err
+	}
+
+	return installer{u, d, p}, nil
+}
+
+func resolveModulePath(directory string, u *url.URL) (string, error) {
+	for _, s := range []string{u.Hostname(), u.Path} {
+		if !filepath.IsLocal(filepath.Join(".", filepath.FromSlash(s))) {
+			return "", fmt.Errorf("module path, %s is outside a modules directory", s)
+		}
+	}
+
+	m := filepath.Join(directory, u.Hostname(), filepath.FromSlash(u.Path))
+
+	for p := m; p != directory; p = filepath.Dir(p) {
+		if i, err := os.Lstat(p); err == nil && i.Mode()&fs.ModeSymlink != 0 {
+			return "", fmt.Errorf("module path, %s is a symbolic link", p)
+		} else if err != nil && !os.IsNotExist(err) {
+			return "", err
+		}
+	}
+
+	return m, nil
 }
 
 func (i installer) InstallModule() error {

@@ -11,6 +11,11 @@ import (
 	"github.com/cloe-lang/cloe/src/lib/consts"
 )
 
+type script struct {
+	name    string
+	content []byte
+}
+
 type installer struct {
 	url              *url.URL
 	modulesDirectory string
@@ -86,7 +91,7 @@ func (i installer) InstallCommands() error {
 
 	defer r.Close()
 
-	cs := map[string][]byte{}
+	ss := []script{}
 
 	err = fs.WalkDir(r.FS(), ".", func(p string, e fs.DirEntry, err error) error {
 		if err != nil {
@@ -101,7 +106,7 @@ func (i installer) InstallCommands() error {
 			return err
 		}
 
-		cs[filepath.Base(filepath.Dir(filepath.Join(i.moduleDirectory, p)))] = bs
+		ss = append(ss, script{filepath.Base(filepath.Dir(filepath.Join(i.moduleDirectory, p))), bs})
 
 		return nil
 	})
@@ -116,8 +121,8 @@ func (i installer) InstallCommands() error {
 		return err
 	}
 
-	for n, bs := range cs {
-		if err := os.WriteFile(filepath.Join(d, n), bs, 0755); err != nil {
+	for _, s := range ss {
+		if err := os.WriteFile(filepath.Join(d, s.name), s.content, 0755); err != nil {
 			return err
 		}
 	}

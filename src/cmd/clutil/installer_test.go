@@ -75,6 +75,20 @@ func TestInstallCommands(t *testing.T) {
 	assert.Equal(t, map[string]string{"module": "root", "foo": "foo", "bar": "bar"}, readCommands(t, d))
 }
 
+func TestInstallCommandsWithDuplicateNames(t *testing.T) {
+	i, d := createInstaller(t)
+
+	for _, p := range []string{"a/foo", "b/Foo", "c/fOO", "d/FOO", "e/foo"} {
+		writeCommand(t, filepath.Join(i.moduleDirectory, filepath.FromSlash(p)), p)
+	}
+
+	assert.Nil(t, i.InstallCommands())
+
+	bs, err := os.ReadFile(filepath.Join(d, "foo"))
+	assert.Nil(t, err)
+	assert.Equal(t, "e/foo", string(bs))
+}
+
 func TestInstallCommandsWithInternalLink(t *testing.T) {
 	i, d := createInstaller(t)
 	writeCommand(t, filepath.Join(i.moduleDirectory, "foo"), "foo")

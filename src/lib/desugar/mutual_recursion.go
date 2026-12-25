@@ -2,6 +2,7 @@ package desugar
 
 import (
 	"fmt"
+	"maps"
 
 	"github.com/cloe-lang/cloe/src/lib/ast"
 	"github.com/cloe-lang/cloe/src/lib/consts"
@@ -143,9 +144,7 @@ func replaceNames(funcList string, n2i map[string]int, x any, di *debug.Info) an
 func copyNameToIndex(n2i map[string]int) map[string]int {
 	new := make(map[string]int)
 
-	for n, i := range n2i {
-		new[n] = i
-	}
+	maps.Copy(new, n2i)
 
 	return new
 }

@@ -2,6 +2,7 @@ package match
 
 import (
 	"fmt"
+	"maps"
 
 	"github.com/cloe-lang/cloe/src/lib/ast"
 )
@@ -74,9 +75,7 @@ func (r valueRenamer) Rename(v any) any {
 func (r valueRenamer) copy() valueRenamer {
 	m := make(map[string]string, len(r.nameMap))
 
-	for k, v := range r.nameMap {
-		m[k] = v
-	}
+	maps.Copy(m, r.nameMap)
 
 	return newValueRenamer(m)
 }

@@ -179,7 +179,7 @@ func TestSortError(t *testing.T) {
 }
 
 func TestSortWithBigLists(t *testing.T) {
-	for i := 0; i < 4; i++ {
+	for i := range 4 {
 		benchmarkSort(int(math.Pow10(i)), 1, func() {})
 	}
 }
@@ -204,7 +204,7 @@ func benchmarkSort(size, N int, resetTimer func()) {
 
 	resetTimer()
 
-	for i := 0; i < N; i++ {
+	for range N {
 		core.EvalPure(core.PApp(core.First, core.PApp(f, l)))
 	}
 }
@@ -220,7 +220,7 @@ func benchmarkMap(N int, startTimer, fail func()) {
 
 	startTimer()
 
-	for i := 0; i < N; i++ {
+	for range N {
 		if core.NumberType(42) != *core.EvalPure(core.PApp(core.First, v)).(*core.NumberType) {
 			fail()
 		}

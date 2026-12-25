@@ -21,10 +21,10 @@ It aims to be simple and practical.
 ## Installation
 
 ```
-go get -u github.com/cloe-lang/cloe/...
+go install github.com/cloe-lang/cloe/...@latest
 ```
 
-Go 1.8+ is required.
+Go 1.25+ is required.
 
 ## Documentation
 

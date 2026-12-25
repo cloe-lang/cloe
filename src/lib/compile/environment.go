@@ -2,6 +2,7 @@ package compile
 
 import (
 	"fmt"
+	"maps"
 
 	"github.com/cloe-lang/cloe/src/lib/core"
 )
@@ -43,9 +44,7 @@ func (e environment) toMap() module {
 func (e environment) copy() environment {
 	m := make(module, len(e.me))
 
-	for k, v := range e.me {
-		m[k] = v
-	}
+	maps.Copy(m, e.me)
 
 	return environment{m, e.fallback}
 }

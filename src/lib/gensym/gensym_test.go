@@ -19,12 +19,10 @@ func TestGenSymAtomicity(t *testing.T) {
 	c := make(chan string, n)
 	wg := sync.WaitGroup{}
 
-	for i := 0; i < n; i++ {
-		wg.Add(1)
-		go func() {
+	for range n {
+		wg.Go(func() {
 			c <- GenSym()
-			wg.Done()
-		}()
+		})
 	}
 
 	wg.Wait()

@@ -43,3 +43,13 @@ Feature: Errors
     """
     When I successfully run `cloe main.cloe`
     Then the stdout should contain "FooError"
+
+  Scenario: Print a compile error containing a percent sign
+    Given a file named "main.cloe" with:
+    """
+    (print 100%)
+    """
+    When I run `cloe main.cloe`
+    Then the exit status should not be 0
+    And the stdout should contain exactly ""
+    And the stderr should contain "The name, 100% is not found"

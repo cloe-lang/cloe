@@ -17,7 +17,7 @@ func TestRunDaemons(t *testing.T) {
 
 	go RunDaemons()
 
-	for i := 0; i < 10; i++ {
+	for i := range 10 {
 		j := i // To avoid data race of a loop variable.
 
 		Daemonize(func() {

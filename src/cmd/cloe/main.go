@@ -81,5 +81,5 @@ Options:
 }
 
 func printToStderr(s string) {
-	fmt.Fprintf(os.Stderr, strings.TrimSpace(s)+"\n")
+	fmt.Fprintln(os.Stderr, strings.TrimSpace(s))
 }

@@ -75,7 +75,7 @@ func TestInstallCommands(t *testing.T) {
 	assert.Equal(t, map[string]string{"module": "root", "foo": "foo", "bar": "bar"}, readCommands(t, d))
 }
 
-func TestInstallCommandsWithDuplicateNames(t *testing.T) {
+func TestInstallCommandsWithCaseInsensitiveNames(t *testing.T) {
 	i, d := createInstaller(t)
 
 	for _, p := range []string{"a/foo", "b/Foo", "c/fOO", "d/FOO", "e/foo"} {

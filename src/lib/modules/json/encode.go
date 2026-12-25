@@ -1,6 +1,7 @@
 package json
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"strings"
@@ -31,7 +32,8 @@ func encodeValue(v core.Value) (string, core.Value) {
 	case *core.NumberType:
 		return fmt.Sprintf("%v", *v), nil
 	case core.StringType:
-		return fmt.Sprintf("%#v", string(v)), nil
+		b, _ := json.Marshal(string(v))
+		return string(b), nil
 	case *core.BooleanType:
 		if *v {
 			return "true", nil

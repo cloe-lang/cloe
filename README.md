@@ -24,7 +24,7 @@ It aims to be simple and practical.
 go install github.com/cloe-lang/cloe/...@latest
 ```
 
-Go 1.25+ is required.
+Go 1.26+ is required.
 
 ## Documentation
 

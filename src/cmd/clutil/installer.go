@@ -2,6 +2,7 @@ package main
 
 import (
 	"errors"
+	"io/fs"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -54,16 +55,30 @@ func (i installer) InstallModule() error {
 }
 
 func (i installer) InstallCommands() error {
-	ps := []string{}
+	r, err := os.OpenRoot(i.moduleDirectory)
 
-	err := filepath.Walk(i.moduleDirectory, func(p string, i os.FileInfo, err error) error {
+	if err != nil {
+		return err
+	}
+
+	defer r.Close()
+
+	cs := map[string][]byte{}
+
+	err = fs.WalkDir(r.FS(), ".", func(p string, e fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		} else if e.IsDir() || e.Name() != "main.cloe" {
+			return nil
+		}
+
+		bs, err := fs.ReadFile(r.FS(), p)
+
 		if err != nil {
 			return err
 		}
 
-		if !i.IsDir() && filepath.Base(p) == "main.cloe" {
-			ps = append(ps, p)
-		}
+		cs[filepath.Base(filepath.Dir(filepath.Join(i.moduleDirectory, p)))] = bs
 
 		return nil
 	})
@@ -78,16 +93,8 @@ func (i installer) InstallCommands() error {
 		return err
 	}
 
-	for _, p := range ps {
-		bs, err := os.ReadFile(p)
-
-		if err != nil {
-			return err
-		}
-
-		err = os.WriteFile(filepath.Join(d, filepath.Base(filepath.Dir(p))), bs, 0755)
-
-		if err != nil {
+	for n, bs := range cs {
+		if err := os.WriteFile(filepath.Join(d, n), bs, 0755); err != nil {
 			return err
 		}
 	}

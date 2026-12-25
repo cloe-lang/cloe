@@ -105,9 +105,9 @@ func encodeValue(v core.Value) (string, core.Value) {
 
 			if err != nil {
 				return "", err
+			} else if v != "" {
+				ss = append(ss, k+":"+v)
 			}
-
-			ss = append(ss, k+":"+v)
 
 			l, err = core.EvalList(l.Rest())
 

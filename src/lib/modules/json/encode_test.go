@@ -38,6 +38,10 @@ func TestEncode(t *testing.T) {
 			core.NewDictionary([]core.KeyValue{{Key: core.True, Value: core.True}}),
 			`{"true":true}`,
 		},
+		{
+			core.NewDictionary([]core.KeyValue{{Key: core.NewString("foo"), Value: core.If}}),
+			"{}",
+		},
 	} {
 		s, ok := core.EvalPure(core.PApp(encode, c.value)).(core.StringType)
 

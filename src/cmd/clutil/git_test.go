@@ -42,6 +42,17 @@ func TestGitPullWithNoUpdate(t *testing.T) {
 	assertFile(t, local, "foo")
 }
 
+func TestGitPullWithLocalCommit(t *testing.T) {
+	_, local := cloneRepository(t)
+
+	r, err := git.PlainOpen(local)
+	assert.Nil(t, err)
+	commitFile(t, r, "bar")
+
+	assert.Nil(t, gitPull(local))
+	assertFile(t, local, "bar")
+}
+
 func TestGitPullWithDivergedHistory(t *testing.T) {
 	r, local := cloneRepository(t)
 	commitFile(t, r, "bar")

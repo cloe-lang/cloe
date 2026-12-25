@@ -1,7 +1,6 @@
 package builtins
 
 import (
-	"io/ioutil"
 	"os"
 	"testing"
 
@@ -34,7 +33,7 @@ func TestPrint(t *testing.T) {
 }
 
 func TestPrintError(t *testing.T) {
-	d, err := ioutil.TempDir("", "")
+	d, err := os.MkdirTemp("", "")
 	assert.Nil(t, err)
 	defer os.Remove(d)
 

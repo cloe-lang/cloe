@@ -3,7 +3,6 @@ package compile
 import (
 	"errors"
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path"
 	"path/filepath"
@@ -93,7 +92,7 @@ func (c *compiler) compileSubModule(p string) (module, error) {
 		p = path.Join(p, consts.ModuleFilename)
 	}
 
-	bs, err := ioutil.ReadFile(filepath.FromSlash(p + consts.FileExtension))
+	bs, err := os.ReadFile(filepath.FromSlash(p + consts.FileExtension))
 
 	if err != nil {
 		return nil, err

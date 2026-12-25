@@ -1,7 +1,6 @@
 package builtins
 
 import (
-	"io/ioutil"
 	"os"
 	"testing"
 
@@ -30,7 +29,7 @@ func TestReadError(t *testing.T) {
 }
 
 func TestReadWithClosedStdin(t *testing.T) {
-	f, err := ioutil.TempFile("", "")
+	f, err := os.CreateTemp("", "")
 	assert.Nil(t, err)
 	err = f.Close()
 	assert.Nil(t, err)

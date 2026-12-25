@@ -17,6 +17,7 @@ func TestEncode(t *testing.T) {
 		{core.NewNumber(123), `123`},
 		{core.NewNumber(-0.125), `-0.125`},
 		{core.NewString("foo"), `"foo"`},
+		{core.NewString("a\x01b"), `"a\u0001b"`},
 		{core.Nil, `null`},
 		{core.EmptyList, `[]`},
 		{core.NewList(core.If), `[]`},
@@ -53,6 +54,7 @@ func TestEncodeAndDecode(t *testing.T) {
 		core.NewNumber(123),
 		core.NewNumber(-0.125),
 		core.NewString("foo"),
+		core.NewString("a\x01\a\x7fb"),
 		core.Nil,
 		core.EmptyList,
 		core.NewList(

@@ -3,7 +3,6 @@ package http
 import (
 	"errors"
 	"io"
-
 	"net/http"
 
 	"github.com/cloe-lang/cloe/src/lib/core"

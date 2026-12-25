@@ -2,7 +2,6 @@ package builtins
 
 import (
 	"io"
-
 	"os"
 
 	"github.com/cloe-lang/cloe/src/lib/core"

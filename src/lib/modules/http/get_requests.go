@@ -2,7 +2,6 @@ package http
 
 import (
 	"io"
-
 	"net/http"
 	"sync"
 

@@ -2,7 +2,6 @@ package compile
 
 import (
 	"io"
-
 	"os"
 	"path"
 	"path/filepath"

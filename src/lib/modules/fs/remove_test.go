@@ -2,7 +2,6 @@ package fs
 
 import (
 	"os"
-
 	"testing"
 
 	"github.com/cloe-lang/cloe/src/lib/core"

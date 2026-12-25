@@ -1,7 +1,8 @@
 package fs
 
 import (
-	"io/ioutil"
+	"os"
+
 	"testing"
 
 	"github.com/cloe-lang/cloe/src/lib/core"
@@ -9,7 +10,7 @@ import (
 )
 
 func TestRemove(t *testing.T) {
-	f, err := ioutil.TempFile("", "")
+	f, err := os.CreateTemp("", "")
 	assert.Nil(t, err)
 
 	_, ok := core.EvalImpure(core.PApp(remove, core.NewString(f.Name()))).(core.NilType)

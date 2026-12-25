@@ -1,7 +1,8 @@
 package http
 
 import (
-	"io/ioutil"
+	"io"
+
 	"net/http"
 	"sync"
 
@@ -56,7 +57,7 @@ func newHandler() handler {
 }
 
 func (h handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-	b, err := ioutil.ReadAll(r.Body)
+	b, err := io.ReadAll(r.Body)
 
 	if err != nil {
 		h.Requests <- httpError(err)

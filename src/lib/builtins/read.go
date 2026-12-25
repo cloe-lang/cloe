@@ -2,7 +2,7 @@ package builtins
 
 import (
 	"io"
-	"io/ioutil"
+
 	"os"
 
 	"github.com/cloe-lang/cloe/src/lib/core"
@@ -41,7 +41,7 @@ func createReadFunction(stdin io.Reader) core.Value {
 					s)
 			}
 
-			s, err := ioutil.ReadAll(file)
+			s, err := io.ReadAll(file)
 
 			if err != nil {
 				return fileError(err)

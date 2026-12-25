@@ -1,7 +1,6 @@
 package compile
 
 import (
-	"io/ioutil"
 	"os"
 	"testing"
 
@@ -35,7 +34,7 @@ func TestModulesGet(t *testing.T) {
 }
 
 func inNonExistentDirectory(t *testing.T, f func()) {
-	d, err := ioutil.TempDir("", "")
+	d, err := os.MkdirTemp("", "")
 	assert.Nil(t, err)
 
 	wd, err := os.Getwd()

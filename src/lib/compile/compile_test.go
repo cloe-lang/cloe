@@ -2,7 +2,6 @@ package compile
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path"
 	"testing"
@@ -16,7 +15,7 @@ func TestCompile(t *testing.T) {
 		`(print "Hello, world!")`,
 		`(import "http") (print (http.get "http://httpbin.org"))`,
 	} {
-		f, err := ioutil.TempFile("", "")
+		f, err := os.CreateTemp("", "")
 		assert.Nil(t, err)
 
 		f.WriteString(s)
@@ -32,7 +31,7 @@ func TestCompile(t *testing.T) {
 }
 
 func TestCompileSourceOfInvalidSyntax(t *testing.T) {
-	f, err := ioutil.TempFile("", "")
+	f, err := os.CreateTemp("", "")
 	assert.Nil(t, err)
 
 	f.WriteString(`(print "Hello, world!"`)
@@ -59,7 +58,7 @@ func TestCompileStdin(t *testing.T) {
 func TestCompileWithSubModule(t *testing.T) {
 	m := createModuleScript(t)
 
-	f, err := ioutil.TempFile("", "")
+	f, err := os.CreateTemp("", "")
 	assert.Nil(t, err)
 
 	f.WriteString(fmt.Sprintf(`(import "%v") (print (%v.hello "John"))`, m, path.Base(m)))
@@ -74,7 +73,7 @@ func TestCompileWithSubModule(t *testing.T) {
 }
 
 func createModuleScript(t *testing.T) string {
-	f, err := ioutil.TempFile("", "module")
+	f, err := os.CreateTemp("", "module")
 	assert.Nil(t, err)
 
 	f.WriteString(`(def (hello name) (merge "Hello, " name "!"))`)

@@ -1,7 +1,8 @@
 package compile
 
 import (
-	"io/ioutil"
+	"io"
+
 	"os"
 	"path"
 	"path/filepath"
@@ -42,7 +43,7 @@ func readFileOrStdin(path string) (string, string, error) {
 		}
 	}
 
-	bs, err := ioutil.ReadAll(f)
+	bs, err := io.ReadAll(f)
 
 	if err != nil {
 		return "", "", err

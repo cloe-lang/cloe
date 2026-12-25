@@ -2,7 +2,7 @@ package main
 
 import (
 	"errors"
-	"io/ioutil"
+	"io/fs"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -80,13 +80,13 @@ func (i installer) InstallCommands() error {
 	}
 
 	for _, p := range ps {
-		bs, err := ioutil.ReadFile(p)
+		bs, err := os.ReadFile(p)
 
 		if err != nil {
 			return err
 		}
 
-		err = ioutil.WriteFile(filepath.Join(d, filepath.Base(filepath.Dir(p))), bs, 0755)
+		err = os.WriteFile(filepath.Join(d, filepath.Base(filepath.Dir(p))), bs, 0755)
 
 		if err != nil {
 			return err

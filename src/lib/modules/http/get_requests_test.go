@@ -1,7 +1,8 @@
 package http
 
 import (
-	"io/ioutil"
+	"io"
+
 	"net/http"
 	"testing"
 	"time"
@@ -25,7 +26,7 @@ func TestGetRequests(t *testing.T) {
 
 		assert.Nil(t, err)
 
-		bs, err := ioutil.ReadAll(r.Body)
+		bs, err := io.ReadAll(r.Body)
 
 		assert.Nil(t, err)
 

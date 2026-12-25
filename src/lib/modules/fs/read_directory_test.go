@@ -1,7 +1,6 @@
 package fs
 
 import (
-	"io/ioutil"
 	"os"
 	"path"
 	"testing"
@@ -11,7 +10,7 @@ import (
 )
 
 func TestReadDirectory(t *testing.T) {
-	d, err := ioutil.TempDir("", "")
+	d, err := os.MkdirTemp("", "")
 	assert.Nil(t, err)
 
 	l, e := core.EvalList(core.EvalImpure(core.PApp(readDirectory, core.NewString(d))))

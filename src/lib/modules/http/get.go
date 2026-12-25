@@ -2,7 +2,7 @@ package http
 
 import (
 	"errors"
-	"io/ioutil"
+	"io"
 	"net/http"
 
 	"github.com/cloe-lang/cloe/src/lib/core"
@@ -30,7 +30,7 @@ func handleMethodResult(r *http.Response, err error, errorOption core.Value) cor
 		return httpError(err)
 	}
 
-	bs, err := ioutil.ReadAll(r.Body)
+	bs, err := io.ReadAll(r.Body)
 
 	if err != nil {
 		return httpError(err)

@@ -1,7 +1,6 @@
 package compile
 
 import (
-	"io/ioutil"
 	"os"
 	"testing"
 
@@ -16,7 +15,7 @@ func TestModulesSet(t *testing.T) {
 	assert.Nil(t, newModulesCache().Set("/foo", nil))
 }
 
-func TestModulesSetInNonExsitentDirectory(t *testing.T) {
+func TestModulesSetInNonExistentDirectory(t *testing.T) {
 	inNonExistentDirectory(t, func() {
 		err := newModulesCache().Set("foo", nil)
 		assert.NotNil(t, err)
@@ -35,7 +34,7 @@ func TestModulesGet(t *testing.T) {
 }
 
 func inNonExistentDirectory(t *testing.T, f func()) {
-	d, err := ioutil.TempDir("", "")
+	d, err := os.MkdirTemp("", "")
 	assert.Nil(t, err)
 
 	wd, err := os.Getwd()

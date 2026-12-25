@@ -8,7 +8,7 @@ import (
 )
 
 func TestNumber(t *testing.T) {
-	for i := 0; i < 1000; i++ {
+	for range 1000 {
 		n, err := core.EvalNumber(core.PApp(number))
 		assert.True(t, 0 <= n && n < 1)
 		assert.Nil(t, err)

@@ -18,7 +18,7 @@ func TestRally(t *testing.T) {
 		[]core.PositionalArgument{core.NewPositionalArgument(l1, true)},
 		nil))
 
-	for i := 0; i < len(ts); i++ {
+	for range ts {
 		e := core.PApp(core.First, l2)
 		t.Logf("%#v", core.EvalPure(e))
 		assert.True(t, bool(*core.EvalPure(core.PApp(core.Include, l1, e)).(*core.BooleanType)))

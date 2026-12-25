@@ -92,7 +92,7 @@ func TestDesugarMutualRecursionWithFunctionsOfSameName(t *testing.T) {
 }
 
 func TestLetStatementsToNames(t *testing.T) {
-	for i := 0; i < 100; i++ {
+	for range 100 {
 		for _, ls := range [][]any{
 			{},
 			{ast.NewLetVar("foo", "bar")},

@@ -8,7 +8,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@v7.1.0'
         - 'codecov/codecov-action@v7.2.0'
-        - 'ruby/setup-ruby@v1.351.0'
+        - 'ruby/setup-ruby@v1.353.0'
         - 'streetsidesoftware/cspell-action@v10.0.0'
 dependencies:
     'actions/checkout@v7.0.1':
@@ -33,9 +33,9 @@ dependencies:
         repo_id: 200299178
         uses:
             - 'actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd'
-    'ruby/setup-ruby@v1.351.0':
-        ref: 'v1.351.0'
-        commit: 'sha1-c04864c8440636611d91260c6d4f607989d5d39e'
+    'ruby/setup-ruby@v1.353.0':
+        ref: 'v1.353.0'
+        commit: 'sha1-34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b'
         owner_id: 210414
         repo_id: 231208785
     'streetsidesoftware/cspell-action@v10.0.0':

@@ -1,6 +1,8 @@
 package main
 
 import (
+	"errors"
+	"fmt"
 	"io/ioutil"
 	"os"
 	"path/filepath"
@@ -21,13 +23,15 @@ func update() error {
 		return err
 	}
 
+	var errs []error
+
 	for _, r := range rs {
 		if err := gitPull(r); err != nil {
-			return err
+			errs = append(errs, fmt.Errorf("%s: %w", r, err))
 		}
 	}
 
-	return nil
+	return errors.Join(errs...)
 }
 
 func listRepositories(root string) ([]string, error) {
